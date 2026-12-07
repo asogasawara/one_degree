@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Degree at a Time: Warming and the Species We Stand to Lose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #233A2E;
+  --ink-soft: #4E6656;
+  --cool: #E9F0EA;
+  --warm: #F4DCC8;
+  --cell: #C9D8C9;
+  --cell-range: #E3A35A;
+  --cell-low: #B23A2A;
+  --rule: #B9C9BB;
+  --draft-bg: rgba(255,255,255,0.55);
+  --thumb: #233A2E;
+  --heat: 0%;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E2ECE3;
+    --ink-soft: #A9BDAD;
+    --cool: #13201A;
+    --warm: #2E1A14;
+    --cell: #2C3F33;
+    --cell-range: #D0893F;
+    --cell-low: #E2553F;
+    --rule: #34493B;
+    --draft-bg: rgba(255,255,255,0.05);
+    --thumb: #E2ECE3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #E2ECE3;
+  --ink-soft: #A9BDAD;
+  --cool: #13201A;
+  --warm: #2E1A14;
+  --cell: #2C3F33;
+  --cell-range: #D0893F;
+  --cell-low: #E2553F;
+  --rule: #34493B;
+  --draft-bg: rgba(255,255,255,0.05);
+  --thumb: #E2ECE3;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: color-mix(in oklab, var(--warm) var(--heat), var(--cool));
+  color: var(--ink);
+  font-family: "Literata", Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  transition: background-color 0.4s ease;
+}
+main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1, h2, .readout-num, .slider-scale, .legend, .callout-temp {
+  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+}
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+}
+.dek { font-size: 1.25rem; color: var(--ink-soft); font-style: italic; margin: 0 0 2.5rem; }
+h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 600; margin: 3rem 0 0.75rem; letter-spacing: -0.01em; }
+p { margin: 0 0 1.2rem; }
+a { color: inherit; }
+
+.draft {
+  border: 1.5px dashed var(--rule);
+  background: var(--draft-bg);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin: 0 0 1.5rem;
+}
+
+/* Interactive */
+.explorer {
+  margin: 2rem -1.25rem 3rem;
+  padding: 2rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.readout { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.readout-num { font-size: clamp(3.5rem, 14vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.readout-label { font-size: 1rem; color: var(--ink-soft); max-width: 18rem; line-height: 1.4; }
+
+input[type="range"] {
+  width: 100%; margin: 1.25rem 0 0.25rem; height: 2.5rem; background: transparent;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--cell), var(--cell-range), var(--cell-low));
+}
+input[type="range"]::-moz-range-track {
+  height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--cell), var(--cell-range), var(--cell-low));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px;
+  border-radius: 50%; background: var(--thumb); border: 3px solid var(--cool);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--thumb); border: 3px solid var(--cool);
+}
+input[type="range"]:focus-visible { outline: 3px solid var(--cell-range); outline-offset: 4px; border-radius: 4px; }
+.slider-scale { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--ink-soft); }
+
+.result { font-size: 1.15rem; margin: 1.5rem 0 1rem; }
+.result strong { font-weight: 600; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px;
+  max-width: 26rem; margin: 1rem 0;
+}
+.cell {
+  aspect-ratio: 1; background: var(--cell);
+  border-radius: 50% 50% 50% 0;   /* leaf-like */
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.cell:nth-child(even) { border-radius: 50% 0 50% 50%; }
+.cell.range {
+  background: repeating-linear-gradient(45deg, var(--cell-range) 0 3px, transparent 3px 6px), var(--cell);
+}
+.cell.low { background: var(--cell-low); transform: scale(0.88); }
+
+.legend { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.9rem; color: var(--ink-soft); margin: 0.5rem 0 1.5rem; }
+.legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.swatch { width: 14px; height: 14px; border-radius: 50% 50% 50% 0; display: inline-block; flex: none; }
+
+.callout {
+  border-left: 4px solid var(--cell-low);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin-top: 1.5rem;
+}
+.callout-temp { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); display: block; margin-bottom: 0.25rem; }
+.callout p { margin: 0; }
+
+.note { font-size: 0.95rem; color: var(--ink-soft); }
+.sources { font-size: 0.95rem; }
+.sources li { margin-bottom: 0.6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .cell { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>One degree at a time</h1>
+    <p class="dek">Every fraction of a degree of global warming changes how many plants and animals may not make it. Drag the slider to see how.</p>
+  </header>
+
+  <div class="draft">Draft your opening here: a short scene or story about one vulnerable species (for example, a coral reef, a mountain salamander, or a pollinator) that pulls the reader in before the numbers start.</div>
+
+  <div class="draft">Draft a “why this matters” paragraph: what extinction risk means, why scientists talk in terms of warming levels like 1.5°C and 2°C, and a one-line instruction pointing readers to the slider below.</div>
+
+  <section class="explorer" aria-labelledby="explorer-title">
+    <h2 id="explorer-title" style="margin-top:0">Turn up the heat</h2>
+
+    <div class="readout">
+      <div class="readout-num" id="tempOut">1.5°C</div>
+      <div class="readout-label">of global warming above pre-industrial levels</div>
+    </div>
+
+    <label for="temp" class="note">Global warming level</label>
+    <input type="range" id="temp" min="1.5" max="5" step="0.1" value="1.5" aria-valuetext="1.5 degrees Celsius">
+    <div class="slider-scale" aria-hidden="true"><span>1.5°C</span><span>2°C</span><span>3°C</span><span>4°C</span><span>5°C</span></div>
+
+    <p class="result" id="resultText" aria-live="polite"></p>
+
+    <div class="grid" id="grid" aria-hidden="true"></div>
+
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--cell-low)"></i>At very high risk even in the most hopeful projections</span>
+      <span><i class="swatch" style="background:repeating-linear-gradient(45deg,var(--cell-range) 0 3px,var(--cell) 3px 6px)"></i>At very high risk in the more pessimistic projections</span>
+      <span><i class="swatch" style="background:var(--cell)"></i>Not projected to be at very high risk</span>
+    </div>
+    <p class="note">Each leaf stands for 1% of the land species scientists have assessed.</p>
+
+    <div class="callout" id="callout" aria-live="polite">
+      <span class="callout-temp" id="calloutTemp"></span>
+      <p id="calloutText"></p>
+    </div>
+  </section>
+
+  <h2>How heat pushes species toward extinction</h2>
+  <div class="draft">Explain the mechanisms in plain language: habitats shifting faster than species can move, heat and drought stress, ocean warming and acidification, and broken links in food webs. Consider adding one of your own illustrations here.</div>
+
+  <h2>The species feeling it first</h2>
+  <div class="draft">Profile two or three groups (coral reefs, amphibians, cold-adapted mountain and polar species, pollinators). Pair each with an image or illustration and explain why it is especially vulnerable.</div>
+
+  <h2>Half a degree makes a difference</h2>
+  <div class="draft">Close on choices: compare 1.5°C with 2°C and 3°C using the slider’s numbers, note that extinctions can lag decades behind warming, and end with what different emission paths mean for the living world.</div>
+
+  <h2>About the numbers</h2>
+  <p class="note">The figures come from the IPCC’s Sixth Assessment Report (2022), which projects the share of assessed land species at very high risk of extinction at 1.5°C, 2°C, 3°C, 4°C and 5°C of warming. “Very high risk” roughly corresponds to the IUCN “critically endangered” category, such as a species losing more than 80% of its suitable climate range. The IPCC gives these as likely ranges because different models and studies disagree. Values between those five warming levels are estimated here by straight-line interpolation, for illustration only. These are risks, not counts of extinctions, and they describe land species; risks in the ocean are assessed separately.</p>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li>IPCC, 2022: Summary for Policymakers. In <i>Climate Change 2022: Impacts, Adaptation and Vulnerability</i>. Contribution of Working Group II to the Sixth Assessment Report.</li>
+    <li>IPCC AR6 Working Group II, Chapter 2: Terrestrial and Freshwater Ecosystems and their Services (Figures 2.7 and 2.8).</li>
+    <li>IPCC AR6 Working Group II, Overarching Frequently Asked Questions (FAQ 2).</li>
+    <li>IPCC, 2018: <i>Global Warming of 1.5°C</i>, Summary for Policymakers (coral reef projections).</li>
+  </ol>
+</main>
+
+<script>
+(function () {
+  // IPCC AR6 WGII: share of assessed land species at very high extinction risk (likely range).
+  var LOW = 3;
+  var points = [[1.5, 14], [2, 18], [3, 29], [4, 39], [5, 48]];
+
+  var callouts = [
+    { t: 1.5, label: "At 1.5°C", text: "Warm-water coral reefs are projected to decline by 70–90%, according to the IPCC’s special report on 1.5°C." },
+    { t: 2.0, label: "At 2°C", text: "Coral reefs are projected to lose more than 99% of their extent. More than 30% of insect pollinators and salamanders face high extinction risk." },
+    { t: 3.2, label: "At around 3.2°C", text: "About 15% of invertebrates, 11% of amphibians and 10% of flowering plants are projected to be at very high risk of extinction." },
+    { t: 4.5, label: "At around 4.5°C", text: "About half of all the plant and animal species scientists have records for would be threatened." }
+  ];
+
+  function upper(t) {
+    for (var i = 0; i < points.length - 1; i++) {
+      var a = points[i], b = points[i + 1];
+      if (t <= b[0]) return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+    }
+    return points[points.length - 1][1];
+  }
+
+  var slider = document.getElementById("temp");
+  var grid = document.getElementById("grid");
+  var cells = [];
+  for (var i = 0; i < 100; i++) {
+    var c = document.createElement("div");
+    c.className = "cell";
+    grid.appendChild(c);
+    cells.push(c);
+  }
+
+  function render() {
+    var t = parseFloat(slider.value);
+    var hi = Math.round(upper(t));
+    var tLabel = t.toFixed(1) + "°C";
+
+    document.getElementById("tempOut").textContent = tLabel;
+    slider.setAttribute("aria-valuetext", t.toFixed(1) + " degrees Celsius");
+
+    for (var i = 0; i < 100; i++) {
+      cells[i].className = "cell" + (i < LOW ? " low" : i < hi ? " range" : "");
+    }
+
+    var extra = hi - 14;
+    var msg = "At " + tLabel + ", between <strong>" + LOW + "%</strong> and <strong>" + hi +
+      "%</strong> of assessed land species are projected to face a very high risk of extinction.";
+    if (t > 1.5) msg += " That upper estimate is " + extra + " percentage points higher than at 1.5°C.";
+    document.getElementById("resultText").innerHTML = msg;
+
+    var current = callouts[0];
+    for (var j = 0; j < callouts.length; j++) if (t >= callouts[j].t) current = callouts[j];
+    document.getElementById("calloutTemp").textContent = current.label;
+    document.getElementById("calloutText").textContent = current.text;
+
+    var heat = Math.round((t - 1.5) / 3.5 * 100);
+    document.documentElement.style.setProperty("--heat", heat + "%");
+  }
+
+  slider.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
