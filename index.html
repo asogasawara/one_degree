@@ -6,67 +6,82 @@
 <title>One Degree at a Time: Warming and the Species We Stand to Lose</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #233A2E;
-  --ink-soft: #4E6656;
-  --cool: #E9F0EA;
+  --ink: #000000;
+  --ink-soft: #000000;
+  --cool: #DCEEFB;
   --warm: #F4DCC8;
   --cell: #C9D8C9;
   --cell-range: #E3A35A;
   --cell-low: #B23A2A;
   --rule: #B9C9BB;
   --draft-bg: rgba(255,255,255,0.55);
-  --thumb: #233A2E;
+  --thumb: #000000;
   --heat: 0%;
   color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #E2ECE3;
-    --ink-soft: #A9BDAD;
-    --cool: #13201A;
-    --warm: #2E1A14;
-    --cell: #2C3F33;
-    --cell-range: #D0893F;
-    --cell-low: #E2553F;
-    --rule: #34493B;
-    --draft-bg: rgba(255,255,255,0.05);
-    --thumb: #E2ECE3;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --ink: #E2ECE3;
-  --ink-soft: #A9BDAD;
-  --cool: #13201A;
-  --warm: #2E1A14;
-  --cell: #2C3F33;
-  --cell-range: #D0893F;
-  --cell-low: #E2553F;
-  --rule: #34493B;
-  --draft-bg: rgba(255,255,255,0.05);
-  --thumb: #E2ECE3;
-  color-scheme: dark;
-}
 *, *::before, *::after { box-sizing: inherit; }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 body {
   margin: 0;
-  background: color-mix(in oklab, var(--warm) var(--heat), var(--cool));
+  background: var(--cool);
   color: var(--ink);
-  font-family: "Literata", Georgia, "Times New Roman", serif;
+  font-family: Georgia, "Times New Roman", Times, serif;
   font-size: 1.125rem;
   line-height: 1.7;
   transition: background-color 0.4s ease;
 }
 main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-h1, h2, .readout-num, .slider-scale, .legend, .callout-temp {
-  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+/* Medium screens: two columns (story + middle column stacked on the left, interactive on the right) */
+@media (min-width: 900px) {
+  main {
+    max-width: 76rem;
+    padding: 3rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 30rem);
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .story { grid-column: 1; grid-row: 1; }
+  .middle { grid-column: 1; grid-row: 2; }
+  .explorer { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* Wide screens: three columns — story | middle | interactive */
+@media (min-width: 1280px) {
+  main {
+    max-width: 110rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(22rem, 28rem);
+    column-gap: 2.5rem;
+  }
+  .middle {
+    grid-column: 2; grid-row: 1;
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--rule);
+    margin-left: -1.25rem;
+  }
+  .explorer { grid-column: 3; grid-row: 1; }
+}
+@media (min-width: 900px) {
+  .explorer {
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 8px;
+    background: var(--draft-bg);
+  }
+  .explorer .grid { max-width: 100%; }
+  .explorer .readout-num { font-size: 4.5rem; }
+}
+h1, h2 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+.readout-num, .slider-scale, .legend, .callout-temp {
+  font-family: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
 }
 h1 {
   font-size: clamp(2.4rem, 7vw, 4rem);
@@ -78,6 +93,8 @@ h1 {
 .dek { font-size: 1.25rem; color: var(--ink-soft); font-style: italic; margin: 0 0 2.5rem; }
 h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 600; margin: 3rem 0 0.75rem; letter-spacing: -0.01em; }
 p { margin: 0 0 1.2rem; }
+/* Paragraphs written as <div class="story"> inside the left column: two lines of space after each */
+.story .story { margin-bottom: 3.4em; }
 a { color: inherit; }
 
 .draft {
@@ -97,6 +114,8 @@ a { color: inherit; }
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
+.globe-wrap { display: flex; justify-content: center; margin: 1rem 0 0.5rem; }
+.globe { width: 220px; max-width: 70%; aspect-ratio: 1; height: auto; }
 .readout { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
 .readout-num { font-size: clamp(3.5rem, 14vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .readout-label { font-size: 1rem; color: var(--ink-soft); max-width: 18rem; line-height: 1.4; }
@@ -153,6 +172,53 @@ input[type="range"]:focus-visible { outline: 3px solid var(--cell-range); outlin
 .callout-temp { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); display: block; margin-bottom: 0.25rem; }
 .callout p { margin: 0; }
 
+/* Extra sliders: crops and deaths */
+.explorer-section { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5rem; }
+.explorer-section h3 { font-size: 1.3rem; line-height: 1.2; margin: 0 0 0.75rem; }
+.mini-readout { font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-size: 2.5rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.bars { display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+.bar-row { display: grid; grid-template-columns: 5rem 1fr 4rem; align-items: center; gap: 0.6rem; font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-size: 0.9rem; }
+.bar-track { height: 14px; background: var(--cell); border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; background: #C9A227; border-radius: 7px; transition: width 0.25s ease, background-color 0.25s ease; }
+.bar-fill.loss { background: var(--cell-low); }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.people { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin: 1rem 0 0.5rem; }
+.person { aspect-ratio: 1 / 1.6; background: var(--cell); border-radius: 40% 40% 2px 2px; transition: background-color 0.25s ease; }
+.person.dead { background: var(--cell-low); }
+.pop-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-size: 0.9rem; }
+.pop-table th, .pop-table td { text-align: left; padding: 0.45rem 0.5rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.pop-table th { font-weight: 600; }
+.pop-table td.num { font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Questionnaire */
+.quiz fieldset { border: none; padding: 0; margin: 0 0 1.5rem; }
+.quiz legend { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.5rem; padding: 0; }
+.quiz .q-num { font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; display: block; color: var(--cell-low); }
+.quiz .options { display: flex; flex-direction: column; gap: 0.35rem; }
+.quiz .options label { display: flex; gap: 0.6rem; align-items: center; padding: 0.45rem 0.7rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--draft-bg); cursor: pointer; font-size: 1rem; line-height: 1.35; }
+.quiz .options label:has(input:checked) { border-color: #000; box-shadow: inset 0 0 0 1px #000; }
+.quiz .number-row { display: flex; align-items: center; gap: 0.6rem; font-size: 1rem; }
+.quiz input[type="number"] { width: 5.5rem; font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.quiz button { font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 1rem; padding: 0.8rem 1.4rem; border: none; border-radius: 6px; background: #000; color: #fff; cursor: pointer; }
+.quiz button:hover { background: #333; }
+.quiz-result { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #000; }
+.quiz-result[hidden] { display: none; }
+.quiz-total { font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-size: 3rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.quiz-total small { font-size: 1.1rem; font-weight: 600; }
+.breakdown { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.25rem 0; }
+.breakdown .bar-row { grid-template-columns: 7rem 1fr 4.5rem; }
+.compare { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+.image-placeholder {
+  aspect-ratio: 4 / 3;
+  border: 1.5px dashed var(--rule);
+  border-radius: 6px;
+  background: var(--draft-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; font-style: italic; color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+}
+figure { margin: 0 0 1.5rem; }
+figcaption { font-size: 0.9rem; color: var(--ink-soft); }
 .note { font-size: 0.95rem; color: var(--ink-soft); }
 .sources { font-size: 0.95rem; }
 .sources li { margin-bottom: 0.6rem; }
@@ -164,21 +230,138 @@ input[type="range"]:focus-visible { outline: 3px solid var(--cell-range); outlin
 </head>
 <body>
 <main>
+  <div class="story">
   <header>
-    <h1>One degree at a time</h1>
-    <p class="dek">Every fraction of a degree of global warming changes how many plants and animals may not make it. Drag the slider to see how.</p>
+    <h1>One Degree at a Time.</h1>
+    <p class="dek">Global warming has an impact on all of our lives whether we contribute to it directly or not. 
+      Every fraction of a degree of global warming changes increases how many plants and animals are at risk.</p>
   </header>
 
-  <div class="draft">Draft your opening here: a short scene or story about one vulnerable species (for example, a coral reef, a mountain salamander, or a pollinator) that pulls the reader in before the numbers start.</div>
+  <figure>
+    <img src="images/polar-bears.jpg" alt="A polar bear and her cub standing on a small patch of melting sea ice surrounded by open water" style="width:100%; height:auto; display:block; border-radius:6px;">
+    <figcaption>A polar bear and her cub on thinning sea ice. Photo Credits: Katharina M. Miller (BBC) </figcaption>
+  </figure>
 
-  <div class="draft">Draft a “why this matters” paragraph: what extinction risk means, why scientists talk in terms of warming levels like 1.5°C and 2°C, and a one-line instruction pointing readers to the slider below.</div>
+  <div class="story">By the end of the century, polar bears will be wiped out unless more is done to combat climate change. 
+    Polar bears are reliant on sea ice for hunting and survival. As the ice continues to break and melt, the animals are forced to roam 
+    for longer distances on to shore, where food is scarce. This puts them at risk of starvation and reduced reproduction. With climate 
+    change, sea ice has been declining at a rate of 13% per decade since the 1970s. Polar bears are just one example of the millions of species
+    heavily affected by climate change worldwide.
+  </div>
 
-  <section class="explorer" aria-labelledby="explorer-title">
+  <div class="story">Let's take a step back. Is climate change even real? Scientists would say yes, and there is more than ample evidence to prove it. 
+    Burning fossil fuels releases heat-trapping greenhouse gases and air pollutants that drive global warming. Combustion releases CO2 and N2O which remain 
+    in the atmosphere for decades to centuries. This continues to amplify the greenhouse effect. Fossil fuels still supply 80-86% of global energy
+    proving the urgency to address the problem at hand. 
+  </div>
+
+  <figure>
+    <img src="images/power-plant.jpg" alt="Cooling towers and tall red-and-white striped smokestacks at a power plant, sending large plumes of white smoke and steam into a blue sky" style="width:100%; height:auto; display:block; border-radius:6px;">
+    <figcaption>Cooling towers and smokestacks at a fossil-fuel power plant. Photo credits: Daily Sabah</figcaption>
+  </figure>
+
+
+  <h2>How heat pushes species toward extinction</h2>
+  <div class="story">A warmer world won't kill species in a single day. The way this happens is that heat will continue to eat away at necessities that a plant or animal may need to survive. This can include a habitat to live, a reliable source of water, and other species that have a relationship with a given species. When enough of these bridges crumble, a population can fall past the point of recovery.</div>
+
+  <h2>Half a degree makes a difference</h2>
+  <div class="story">It's easy to believe that 1.5 and 2 C are practically the same. But for the living world, that half degree matters a ton. Take a look at the slider. At 1.5 C of warming, scientists estimate that roughly 3 to 14 percent of land species face a high risk of extinction. At 2 C the upper end climbs to 18 percent and coral reefs are expected to almost entirely disappear. Yet, populations are able to continue living in shrinking, overheated habitats for years or decades after its long-term survival has already been sealed. This is called <strong>"extinction debt"</strong>. This means that the warming we allow today will stack up extinctions for our children and grandchildren to witness. The paths we choose now decide the size of that debt and if we keep warming at around 1.5 C, species will have time to adapt and change. If we continue on the rate of 3 C by 2100, massive losses will be inevitable.</div>
+
+  <h2>About the numbers</h2>
+  <p class="note">The figures come from the IPCC’s Sixth Assessment Report (2022), which projects the share of assessed land species at very high risk of extinction at 1.5°C, 2°C, 3°C, 4°C and 5°C of warming. “Very high risk” roughly corresponds to the IUCN “critically endangered” category, such as a species losing more than 80% of its suitable climate range. The IPCC gives these as likely ranges because different models and studies disagree. Values between those five warming levels are estimated here by straight-line interpolation, for illustration only. These are risks, not counts of extinctions, and they describe land species; risks in the ocean are assessed separately.</p>
+  <p class="note">The crop slider uses the average yield losses per 1°C of global warming estimated by Zhao et al. (2017): wheat 6.0%, rice 3.2%, maize 7.4% and soybean 3.1%. These assume no CO₂ fertilisation, effective adaptation or genetic improvement, and the uncertainty is large (for rice, the range includes no change). The slider scales them in a straight line from today’s roughly 1.1°C of warming, which goes beyond what the study measured at higher temperatures.</p>
+  <p class="note">The death-rate slider is based on Carleton et al. (2022), whose central estimate is 73 extra deaths per 100,000 people a year by the end of the century under a high-emissions scenario (RCP8.5), with an interquartile range of 6 to 101. That scenario corresponds to roughly 4.3°C of warming above pre-industrial levels. The slider draws a straight line from zero extra deaths at today’s warming to that point, so values in between are illustrative only.</p>
+  <p class="note">The questionnaire uses approximate emission factors. Driving: about 400 g of CO₂ per mile for a typical US passenger vehicle (US EPA), split between two people when carpooling. Public transport: about 0.07 kg of CO₂ per passenger-mile (US EPA Emission Factors Hub, buses). Food: average daily diet emissions for each diet type measured by Scarborough et al. (2014), from 7.19 kg CO₂e a day for heavy meat eaters to 2.89 kg for vegans. Showers: about 0.05 kg per minute, assuming 2.1 gallons a minute heated by about 45°F with a gas water heater. Dryer: about 1.1 kg per load (roughly 3 kWh at the average US grid’s 0.37 kg per kWh). Streaming: about 36 g per hour (International Energy Agency, 2020). Weekly totals per person compare against average annual CO₂ emissions per person of about 4.7 tonnes worldwide and 14.9 tonnes in the United States, divided by 52.</p>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li>IPCC, 2022: Summary for Policymakers. In <i>Climate Change 2022: Impacts, Adaptation and Vulnerability</i>. Contribution of Working Group II to the Sixth Assessment Report.</li>
+    <li>IPCC AR6 Working Group II, Chapter 2: Terrestrial and Freshwater Ecosystems and their Services (Figures 2.7 and 2.8).</li>
+    <li>IPCC AR6 Working Group II, Overarching Frequently Asked Questions (FAQ 2).</li>
+    <li>IPCC, 2018: <i>Global Warming of 1.5°C</i>, Summary for Policymakers (coral reef projections).</li>
+    <li>Zhao, C. et al., 2017: Temperature increase reduces global yields of major crops in four independent estimates. <i>Proceedings of the National Academy of Sciences</i> 114(35): 9326–9331.</li>
+    <li>Carleton, T. et al., 2022: Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. <i>Quarterly Journal of Economics</i> 137(4): 2037–2105.</li>
+    <li>United Nations, Department of Economic and Social Affairs, Population Division, 2024: <i>World Population Prospects 2024</i>.</li>
+    <li>US Environmental Protection Agency: Greenhouse Gas Emissions from a Typical Passenger Vehicle; and GHG Emission Factors Hub.</li>
+    <li>Scarborough, P. et al., 2014: Dietary greenhouse gas emissions of meat-eaters, fish-eaters, vegetarians and vegans in the UK. <i>Climatic Change</i> 125: 179–192.</li>
+    <li>International Energy Agency, 2020: The carbon footprint of streaming video: fact-checking the headlines.</li>
+    <li>Our World in Data: CO₂ emissions per capita (2022).</li>
+  </ol>
+  </div>
+
+  <div class="middle">
+    <h2 style="margin-top:0">What’s your week worth?</h2>
+    <p>Everyday choices add up. Answer a few questions about a typical day and see roughly how much carbon dioxide your week puts into the atmosphere.</p>
+
+    <form class="quiz" id="quiz">
+      <fieldset>
+        <legend><span class="q-num">Question 1</span>How do you usually get around?</legend>
+        <div class="options">
+          <label><input type="radio" name="mode" value="car" checked> Car (on my own)</label>
+          <label><input type="radio" name="mode" value="carpool"> Carpool (2 or more people)</label>
+          <label><input type="radio" name="mode" value="transit"> Bus, subway or train</label>
+          <label><input type="radio" name="mode" value="active"> Walk or bike</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="q-num">Question 2</span>How many miles do you travel on a typical day?</legend>
+        <div class="number-row"><input type="number" name="miles" min="0" max="500" step="1" value="10" aria-label="Miles per day"> miles a day</div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="q-num">Question 3</span>Which best describes what you eat?</legend>
+        <div class="options">
+          <label><input type="radio" name="diet" value="highMeat"> Meat at most meals</label>
+          <label><input type="radio" name="diet" value="medMeat" checked> Meat about once a day</label>
+          <label><input type="radio" name="diet" value="lowMeat"> Meat a few times a week</label>
+          <label><input type="radio" name="diet" value="fish"> Fish, but no other meat</label>
+          <label><input type="radio" name="diet" value="veg"> Vegetarian</label>
+          <label><input type="radio" name="diet" value="vegan"> Vegan</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="q-num">Question 4</span>How long are your hot showers each day?</legend>
+        <div class="number-row"><input type="number" name="shower" min="0" max="120" step="1" value="10" aria-label="Shower minutes per day"> minutes a day</div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="q-num">Question 5</span>How many loads of laundry do you put in the dryer each week?</legend>
+        <div class="number-row"><input type="number" name="dryer" min="0" max="30" step="1" value="2" aria-label="Dryer loads per week"> loads a week</div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="q-num">Question 6</span>How many hours of video do you stream each day?</legend>
+        <div class="number-row"><input type="number" name="stream" min="0" max="24" step="0.5" value="3" aria-label="Hours of streaming per day"> hours a day</div>
+      </fieldset>
+
+      <button type="submit">Calculate my week</button>
+
+      <div class="quiz-result" id="quizResult" hidden aria-live="polite">
+        <p class="note" style="margin-bottom:0.25rem">Your estimated emissions this week</p>
+        <div class="quiz-total"><span id="quizTotal">0</span> <small>kg of CO₂</small></div>
+        <div class="breakdown" id="quizBreakdown"></div>
+        <p id="quizEquiv"></p>
+        <div class="compare">
+          <p class="note" style="margin:0">For comparison, total emissions per person each week, including everything from industry to electricity (Our World in Data, 2022):</p>
+          <div class="breakdown" id="quizCompare"></div>
+        </div>
+        <p class="note">These are rough estimates for a handful of daily activities, so your full footprint (home heating, flights, shopping and more) is larger. See “About the numbers” for how they are calculated.</p>
+      </div>
+    </form>
+  </div>
+
+  <aside class="explorer" aria-labelledby="explorer-title">
     <h2 id="explorer-title" style="margin-top:0">Turn up the heat</h2>
 
     <div class="readout">
       <div class="readout-num" id="tempOut">1.5°C</div>
       <div class="readout-label">of global warming above pre-industrial levels</div>
+    </div>
+
+    <div class="globe-wrap">
+      <canvas class="globe" id="globe" width="440" height="440" role="img" aria-label="A rotating globe that turns redder as the warming level rises"></canvas>
     </div>
 
     <label for="temp" class="note">Global warming level</label>
@@ -200,27 +383,48 @@ input[type="range"]:focus-visible { outline: 3px solid var(--cell-range); outlin
       <span class="callout-temp" id="calloutTemp"></span>
       <p id="calloutText"></p>
     </div>
-  </section>
 
-  <h2>How heat pushes species toward extinction</h2>
-  <div class="draft">Explain the mechanisms in plain language: habitats shifting faster than species can move, heat and drought stress, ocean warming and acidification, and broken links in food webs. Consider adding one of your own illustrations here.</div>
+    <section class="explorer-section" aria-labelledby="crops-title">
+      <h3 id="crops-title">What happens to our food</h3>
+      <div class="readout">
+        <div class="mini-readout" id="cropTempOut">1.5°C</div>
+        <div class="readout-label">of global warming</div>
+      </div>
+      <label for="cropTemp" class="note">Global warming level</label>
+      <input type="range" id="cropTemp" min="1.5" max="5" step="0.1" value="1.5" aria-valuetext="1.5 degrees Celsius">
+      <div class="slider-scale" aria-hidden="true"><span>1.5°C</span><span>2°C</span><span>3°C</span><span>4°C</span><span>5°C</span></div>
+      <div class="bars" id="cropBars"></div>
+      <p class="note" id="cropText" aria-live="polite"></p>
+      <p class="note">Estimated change in global yields compared with today (about 1.1°C of warming), assuming no extra CO₂ fertilisation, adaptation or new crop varieties. Based on Zhao et al. (2017).</p>
+    </section>
 
-  <h2>The species feeling it first</h2>
-  <div class="draft">Profile two or three groups (coral reefs, amphibians, cold-adapted mountain and polar species, pollinators). Pair each with an image or illustration and explain why it is especially vulnerable.</div>
-
-  <h2>Half a degree makes a difference</h2>
-  <div class="draft">Close on choices: compare 1.5°C with 2°C and 3°C using the slider’s numbers, note that extinctions can lag decades behind warming, and end with what different emission paths mean for the living world.</div>
-
-  <h2>About the numbers</h2>
-  <p class="note">The figures come from the IPCC’s Sixth Assessment Report (2022), which projects the share of assessed land species at very high risk of extinction at 1.5°C, 2°C, 3°C, 4°C and 5°C of warming. “Very high risk” roughly corresponds to the IUCN “critically endangered” category, such as a species losing more than 80% of its suitable climate range. The IPCC gives these as likely ranges because different models and studies disagree. Values between those five warming levels are estimated here by straight-line interpolation, for illustration only. These are risks, not counts of extinctions, and they describe land species; risks in the ocean are assessed separately.</p>
-
-  <h2>Sources</h2>
-  <ol class="sources">
-    <li>IPCC, 2022: Summary for Policymakers. In <i>Climate Change 2022: Impacts, Adaptation and Vulnerability</i>. Contribution of Working Group II to the Sixth Assessment Report.</li>
-    <li>IPCC AR6 Working Group II, Chapter 2: Terrestrial and Freshwater Ecosystems and their Services (Figures 2.7 and 2.8).</li>
-    <li>IPCC AR6 Working Group II, Overarching Frequently Asked Questions (FAQ 2).</li>
-    <li>IPCC, 2018: <i>Global Warming of 1.5°C</i>, Summary for Policymakers (coral reef projections).</li>
-  </ol>
+    <section class="explorer-section" aria-labelledby="deaths-title">
+      <h3 id="deaths-title">What happens to human lives</h3>
+      <div class="readout">
+        <div class="mini-readout" id="deathTempOut">1.5°C</div>
+        <div class="readout-label">of global warming</div>
+      </div>
+      <label for="deathTemp" class="note">Global warming level</label>
+      <input type="range" id="deathTemp" min="1.5" max="5" step="0.1" value="1.5" aria-valuetext="1.5 degrees Celsius">
+      <div class="slider-scale" aria-hidden="true"><span>1.5°C</span><span>2°C</span><span>3°C</span><span>4°C</span><span>5°C</span></div>
+      <div class="readout" style="margin-top:1.25rem">
+        <div class="mini-readout" id="deathOut">0</div>
+        <div class="readout-label">extra deaths per 100,000 people each year from temperature-related causes</div>
+      </div>
+      <div class="people" id="people" aria-hidden="true"></div>
+      <p class="note">Each figure stands for 1 extra death per 100,000 people a year.</p>
+      <table class="pop-table">
+        <thead><tr><th>World population</th><th>People</th><th>Extra deaths a year</th></tr></thead>
+        <tbody>
+          <tr><td>Today (2024)</td><td class="num">8.2 billion</td><td class="num" id="deathsToday">0</td></tr>
+          <tr><td>Projected for 2100</td><td class="num">10.2 billion</td><td class="num" id="deaths2100">0</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Population figures from the United Nations’ World Population Prospects 2024, which projects the world population to peak at about 10.3 billion in the mid-2080s.</p>
+      <p class="note" id="deathText" aria-live="polite"></p>
+      <p class="note">Rough illustration based on Carleton et al. (2022), who project about 73 extra deaths per 100,000 people a year by 2100 under high emissions (roughly 4.3°C of warming), even after people adapt. Values in between are estimated by a straight line from today’s warming.</p>
+    </section>
+  </aside>
 </main>
 
 <script>
@@ -283,6 +487,227 @@ input[type="range"]:focus-visible { outline: 3px solid var(--cell-range); outlin
 
   slider.addEventListener("input", render);
   render();
+})();
+</script>
+
+<script>
+// Crop yields and death-rate sliders.
+(function () {
+  var TODAY = 1.1; // approximate global warming today (IPCC AR6, 2011–2020)
+
+  // Zhao et al. 2017, PNAS: % change in global yield per 1°C of warming
+  var crops = [
+    { name: "Maize", rate: -7.4 },
+    { name: "Wheat", rate: -6.0 },
+    { name: "Rice", rate: -3.2 },
+    { name: "Soybean", rate: -3.1 }
+  ];
+  var cropSlider = document.getElementById("cropTemp");
+  var bars = document.getElementById("cropBars");
+  crops.forEach(function (c) {
+    var row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = '<span>' + c.name + '</span><div class="bar-track"><div class="bar-fill"></div></div><span class="bar-value"></span>';
+    bars.appendChild(row);
+    c.fill = row.querySelector(".bar-fill");
+    c.value = row.querySelector(".bar-value");
+  });
+
+  function renderCrops() {
+    var t = parseFloat(cropSlider.value);
+    var extra = t - TODAY;
+    document.getElementById("cropTempOut").textContent = t.toFixed(1) + "°C";
+    cropSlider.setAttribute("aria-valuetext", t.toFixed(1) + " degrees Celsius");
+    crops.forEach(function (c) {
+      var change = c.rate * extra;          // negative = loss
+      var remaining = Math.max(0, 100 + change);
+      c.fill.style.width = remaining + "%";
+      c.fill.classList.toggle("loss", change <= -15);
+      c.value.textContent = (change > 0 ? "+" : "−") + Math.abs(change).toFixed(0) + "%";
+    });
+    var maize = Math.abs(crops[0].rate * extra).toFixed(0);
+    var wheat = Math.abs(crops[1].rate * extra).toFixed(0);
+    document.getElementById("cropText").textContent =
+      "At " + t.toFixed(1) + "°C, global maize yields could fall by about " + maize +
+      "% and wheat by about " + wheat + "% compared with today. The bars show how much of today’s harvest would remain.";
+  }
+
+  // Carleton et al. 2022, QJE: ~73 extra deaths per 100,000 by 2100 under RCP8.5 (~4.3°C)
+  var HIGH_T = 4.3, HIGH_DEATHS = 73;
+  var deathSlider = document.getElementById("deathTemp");
+  var peopleEl = document.getElementById("people");
+  var people = [];
+  for (var i = 0; i < 100; i++) {
+    var d = document.createElement("div");
+    d.className = "person";
+    peopleEl.appendChild(d);
+    people.push(d);
+  }
+
+  function fmtDeaths(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + " million";
+    if (n >= 1e3) return Math.round(n / 1e3) + ",000";
+    return Math.round(n).toString();
+  }
+
+  function renderDeaths() {
+    var t = parseFloat(deathSlider.value);
+    var deaths = Math.max(0, Math.round(HIGH_DEATHS * (t - TODAY) / (HIGH_T - TODAY)));
+    document.getElementById("deathTempOut").textContent = t.toFixed(1) + "°C";
+    deathSlider.setAttribute("aria-valuetext", t.toFixed(1) + " degrees Celsius");
+    document.getElementById("deathOut").textContent = deaths;
+    for (var i = 0; i < 100; i++) people[i].className = "person" + (i < deaths ? " dead" : "");
+    document.getElementById("deathText").textContent =
+      "At " + t.toFixed(1) + "°C, that is roughly " + deaths +
+      " extra deaths for every 100,000 people each year.";
+    document.getElementById("deathsToday").textContent = fmtDeaths(deaths * 8.2e9 / 1e5);
+    document.getElementById("deaths2100").textContent = fmtDeaths(deaths * 10.2e9 / 1e5);
+  }
+
+  cropSlider.addEventListener("input", renderCrops);
+  deathSlider.addEventListener("input", renderDeaths);
+  renderCrops();
+  renderDeaths();
+})();
+</script>
+
+<script>
+// Weekly carbon footprint questionnaire.
+(function () {
+  var form = document.getElementById("quiz");
+  var KG_PER_MILE = { car: 0.40, carpool: 0.20, transit: 0.07, active: 0 };
+  var DIET_KG_PER_DAY = { highMeat: 7.19, medMeat: 5.63, lowMeat: 4.67, fish: 3.91, veg: 3.81, vegan: 2.89 };
+  var SHOWER_KG_PER_MIN = 0.05, DRYER_KG_PER_LOAD = 1.1, STREAM_KG_PER_HOUR = 0.036;
+  var WORLD_WEEK = 4700 / 52, US_WEEK = 14900 / 52;
+
+  function num(name) {
+    var v = parseFloat(form.elements[name].value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+  function barRows(container, rows, max) {
+    container.innerHTML = "";
+    rows.forEach(function (r) {
+      var row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML = '<span></span><div class="bar-track"><div class="bar-fill"></div></div><span class="bar-value"></span>';
+      row.children[0].textContent = r.label;
+      var fill = row.querySelector(".bar-fill");
+      fill.style.width = (max > 0 ? Math.min(100, r.kg / max * 100) : 0) + "%";
+      if (r.highlight) fill.classList.add("loss");
+      row.children[2].textContent = Math.round(r.kg) + " kg";
+      container.appendChild(row);
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var mode = form.elements.mode.value, diet = form.elements.diet.value;
+    var parts = [
+      { label: "Travel", kg: KG_PER_MILE[mode] * num("miles") * 7 },
+      { label: "Food", kg: DIET_KG_PER_DAY[diet] * 7 },
+      { label: "Showers", kg: SHOWER_KG_PER_MIN * num("shower") * 7 },
+      { label: "Dryer", kg: DRYER_KG_PER_LOAD * num("dryer") },
+      { label: "Streaming", kg: STREAM_KG_PER_HOUR * num("stream") * 7 }
+    ];
+    var total = parts.reduce(function (sum, p) { return sum + p.kg; }, 0);
+    var biggest = parts.reduce(function (a, b) { return b.kg > a.kg ? b : a; });
+
+    document.getElementById("quizTotal").textContent = Math.round(total);
+    barRows(document.getElementById("quizBreakdown"), parts, Math.max.apply(null, parts.map(function (p) { return p.kg; })));
+
+    var carMiles = Math.round(total / 0.40);
+    var yearTonnes = (total * 52 / 1000).toFixed(1);
+    document.getElementById("quizEquiv").innerHTML =
+      "That’s about the same as driving a typical car <strong>" + carMiles.toLocaleString() + " miles</strong>. " +
+      "Over a year, these habits add up to roughly <strong>" + yearTonnes + " tonnes</strong> of CO₂. " +
+      "Your biggest source is <strong>" + biggest.label.toLowerCase() + "</strong>.";
+
+    barRows(document.getElementById("quizCompare"), [
+      { label: "You (these activities)", kg: total, highlight: true },
+      { label: "Average person worldwide", kg: WORLD_WEEK },
+      { label: "Average American", kg: US_WEEK }
+    ], Math.max(total, US_WEEK));
+
+    var result = document.getElementById("quizResult");
+    result.hidden = false;
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+// Rotating globe that turns redder as the slider goes up.
+(function () {
+  var canvas = document.getElementById("globe");
+  var ctx = canvas.getContext("2d");
+  var slider = document.getElementById("temp");
+  var size = canvas.width, r = size / 2 - 16;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var land = null, rotation = 0;
+
+  var hasD3 = typeof d3 !== "undefined";
+  function mix(a, b, f) {
+    if (hasD3) return d3.interpolateRgb(a, b)(f);
+    return f < 0.5 ? a : b;
+  }
+  function heatFraction() {
+    return (parseFloat(slider.value) - 1.5) / 3.5;
+  }
+  function colours(f) {
+    return {
+      ocean: f < 0.5 ? mix("#4A90C8", "#C77B6B", f * 2) : mix("#C77B6B", "#A3231A", (f - 0.5) * 2),
+      land:  f < 0.5 ? mix("#6FA36B", "#D98A3D", f * 2) : mix("#D98A3D", "#7A130C", (f - 0.5) * 2),
+      glow:  mix("rgba(120,180,230,0.35)", "rgba(230,60,30,0.6)", f)
+    };
+  }
+
+  var projection = hasD3 ? d3.geoOrthographic().scale(r).translate([size / 2, size / 2]).clipAngle(90) : null;
+  var path = hasD3 ? d3.geoPath(projection, ctx) : null;
+
+  function draw() {
+    var c = colours(heatFraction());
+    ctx.clearRect(0, 0, size, size);
+
+    var g = ctx.createRadialGradient(size / 2, size / 2, r * 0.9, size / 2, size / 2, r + 16);
+    g.addColorStop(0, c.glow);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(size / 2, size / 2, r + 16, 0, 2 * Math.PI); ctx.fill();
+
+    ctx.fillStyle = c.ocean;
+    ctx.beginPath(); ctx.arc(size / 2, size / 2, r, 0, 2 * Math.PI); ctx.fill();
+
+    if (land && path) {
+      projection.rotate([rotation, -15]);
+      ctx.beginPath(); path(land);
+      ctx.fillStyle = c.land; ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    var shade = ctx.createRadialGradient(size * 0.38, size * 0.35, r * 0.1, size / 2, size / 2, r);
+    shade.addColorStop(0, "rgba(255,255,255,0.25)");
+    shade.addColorStop(1, "rgba(0,0,0,0.3)");
+    ctx.fillStyle = shade;
+    ctx.beginPath(); ctx.arc(size / 2, size / 2, r, 0, 2 * Math.PI); ctx.fill();
+  }
+
+  function tick() {
+    rotation = (rotation + 0.25) % 360;
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  slider.addEventListener("input", draw);
+  draw();
+
+  if (hasD3 && typeof topojson !== "undefined") {
+    d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then(function (world) {
+      land = topojson.feature(world, world.objects.land);
+      if (reduceMotion) draw(); else tick();
+    }).catch(draw);
+  }
 })();
 </script>
 </body>
